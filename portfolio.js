@@ -139,32 +139,34 @@ filters.forEach(button => {
   if (small) small.textContent = String(count).padStart(2,'0');
 });
 
-// Real-world evidence tabs: role=tab/tabpanel with arrow-key navigation.
-const skillTabs = $$('.expertise-tab');
-function activateSkill(index, focus=false) {
-  skillTabs.forEach((tab,i) => {
-    const active = i === index;
-    tab.classList.toggle('active', active);
-    tab.setAttribute('aria-selected', String(active));
-    tab.tabIndex = active ? 0 : -1;
-    const panel = document.getElementById(tab.getAttribute('aria-controls'));
-    if (panel) panel.hidden = !active;
-  });
-  if (focus) skillTabs[index].focus();
+// Query-time replay: both lanes run at their real duration. The HTML already holds the final values.
+const race = $('#race');
+if (race && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const lanes = $$('.race-lane', race).map(lane => ({seconds:Number(lane.dataset.seconds),bar:$('i', lane),time:$('.race-time', lane)}));
+  const replay = $('.race-replay', race);
+  let frame = 0;
+  const run = () => {
+    cancelAnimationFrame(frame);
+    replay.hidden = false;
+    const start = performance.now();
+    const tick = now => {
+      const elapsed = Math.max(0, (now - start) / 1000);
+      lanes.forEach(({seconds,bar,time}) => {
+        const done = Math.min(elapsed, seconds);
+        bar.style.transform = `scaleX(${done / seconds})`;
+        time.textContent = done.toFixed(2);
+      });
+      if (lanes.some(lane => elapsed < lane.seconds)) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  };
+  replay.addEventListener('click', run);
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    run();
+  }, {threshold:.6}).observe(race);
 }
-skillTabs.forEach((tab,index) => {
-  tab.addEventListener('click', () => activateSkill(index));
-  tab.addEventListener('keydown', (event) => {
-    let target;
-    if (['ArrowRight','ArrowDown'].includes(event.key)) target = (index + 1) % skillTabs.length;
-    else if (['ArrowLeft','ArrowUp'].includes(event.key)) target = (index + skillTabs.length - 1) % skillTabs.length;
-    else if (event.key === 'Home') target = 0;
-    else if (event.key === 'End') target = skillTabs.length - 1;
-    else return;
-    event.preventDefault();
-    activateSkill(target, true);
-  });
-});
 
 // Native screenshots open in a contained lightbox, not a fake mock-up.
 const lightbox = $('#lightbox');
@@ -218,7 +220,7 @@ const searchItems = [
     selector: '#' + card.id,
     num: String(index+1).padStart(2,'0')
   })),
-  {title:'Technical Expertise',subtitle:'STACK / EXPERIENCE',words:'전문성 기술 backend frontend payments mobile 전문성 기술',selector:'#expertise',num:'10'},
+  {title:'Technical Expertise',subtitle:'STACK / EXPERIENCE',words:'전문성 기술 문제 해결 결제 통계 쿼리 튜닝 데드락 심박 backend frontend payments mobile',selector:'#expertise',num:'10'},
   {title:'Work Experience',subtitle:'CAREER',words:'경력 이원헬스케어 더바디채널 experience',selector:'#experience',num:'11'},
   {title:'About & Contact',subtitle:'PROFILE',words:'소개 학력 연락 about contact',selector:'#about',num:'12'}
 ];
@@ -408,7 +410,7 @@ if (root.classList.contains('motion')) {
     if (heroRank) setTimeout(() => countDownRank(heroRank), 900);
   }));
 
-  const revealTargets = $$('.section-head, .stack-row, .career, .expertise-layout, .project-card, .about-statement, .about-facts > div, .about-facts > details, .esports-card, .footer-mail');
+  const revealTargets = $$('.section-head, .stack-row, .career, .race, .race-note, .case-item, .project-card, .about-statement, .about-facts > div, .about-facts > details, .esports-card, .footer-mail');
   const targetSet = new Set(revealTargets);
   revealTargets.forEach(el => {
     const siblings = [...el.parentElement.children].filter(c => targetSet.has(c));
