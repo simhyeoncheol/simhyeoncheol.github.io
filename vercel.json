@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/backend",
+      "destination": "/backend.html"
+    },
+    {
       "source": "/r/:company",
       "destination": "/r.html"
     },
