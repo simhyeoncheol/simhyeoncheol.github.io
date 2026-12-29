@@ -143,11 +143,7 @@ filters.forEach(button => {
 const race = $('#race');
 if (race && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const lanes = $$('.race-lane', race).map(lane => ({seconds:Number(lane.dataset.seconds),bar:$('i', lane),time:$('.race-time', lane)}));
-  const replay = $('.race-replay', race);
-  let frame = 0;
   const run = () => {
-    cancelAnimationFrame(frame);
-    replay.hidden = false;
     const start = performance.now();
     const tick = now => {
       const elapsed = Math.max(0, (now - start) / 1000);
@@ -156,11 +152,10 @@ if (race && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         bar.style.transform = `scaleX(${done / seconds})`;
         time.textContent = done.toFixed(2);
       });
-      if (lanes.some(lane => elapsed < lane.seconds)) frame = requestAnimationFrame(tick);
+      if (lanes.some(lane => elapsed < lane.seconds)) requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
   };
-  replay.addEventListener('click', run);
   new IntersectionObserver((entries, observer) => {
     if (!entries.some(entry => entry.isIntersecting)) return;
     observer.disconnect();
