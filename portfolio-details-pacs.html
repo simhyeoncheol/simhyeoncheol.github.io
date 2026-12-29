@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 
 <head>
   <meta charset="utf-8">
@@ -12,8 +12,9 @@
   <meta property="og:url" content="https://simhyeoncheol.vercel.app/portfolio-details-pacs.html">
   <meta property="og:image" content="https://simhyeoncheol.vercel.app/assets/img/portfolio/portfolio-pacs.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <meta content="판독결과가 안 넘어온다는 문의를 받으면 OCS와 PACS 사이의 테이블을 하나씩 따라가며 어디서 막혔는지 찾았습니다." name="description">
+  <meta property="og:description" content="판독결과가 안 넘어온다는 문의를 받으면 OCS와 PACS 사이의 테이블을 하나씩 따라가며 어디서 막혔는지 찾았습니다.">
+  <link rel="canonical" href="https://simhyeoncheol.vercel.app/portfolio-details-pacs.html">
 
   <!-- Favicons -->
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
@@ -137,7 +138,7 @@
                 <p class="problem"><b>상황</b><span>판독의가 CVR을 알리려면 PACS에서 판독한 뒤 OCS 검사 입력 화면을 열어 같은 내용을 또 입력해야 했습니다.</span></p>
                 <p class="cause"><b>원인</b><span>PACS 판독결과와 OCS CVR을 잇는 길이 없었습니다.</span></p>
                 <p class="solution"><b>해결</b><span>판독결과는 이미 OCS 테이블로 들어오고 있었습니다. 그 테이블의 INSTEAD OF UPDATE 트리거에 분기를 넣어 판독결과에 "CVR RESULT"라는 문구가 있으면 CVR 등록 프로시저를 부르게 했습니다. 나중에 "CVR RESULT" 앞의 판독문만 판독결과에 남도록 다듬었습니다.</span></p>
-                <p class="result"><b>결과</b><span>테스트를 거쳐 실서버에 올렸습니다. 이제 판독의가 PACS에서 판독문만 쓰면 CVR이 OCS에 등록됩니다.</span></p>
+                <p class="result"><b>결과</b><span>만드는 데 사흘 걸렸고 테스트를 거쳐 실서버에 올렸습니다. 이제 판독의가 PACS에서 판독문만 쓰면 CVR이 OCS에 등록됩니다.</span></p>
               </div>
               <div class="challenge-item">
                 <h4>PACS에 처방의 이름이 안 나온다</h4>
@@ -222,7 +223,7 @@
   <footer id="footer">
     <div class="container">
       <div class="copyright">
-        &copy; Copyright <strong><span>iPortfolio</span></strong>
+        &copy; 2026 <strong><span>심현철</span></strong>
       </div>
       <div class="credits">
         <!-- All the links in the footer should remain intact. -->

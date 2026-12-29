@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 
 <head>
   <meta charset="utf-8">
@@ -12,8 +12,9 @@
   <meta property="og:url" content="https://simhyeoncheol.vercel.app/portfolio-details-fitsignal.html">
   <meta property="og:image" content="https://simhyeoncheol.vercel.app/assets/img/portfolio/portfolio-fitsignal.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <meta content="워치나 심박밴드로 운동 중 심박을 재고 기록을 앱과 건강 앱에 남기는 운동 앱입니다." name="description">
+  <meta property="og:description" content="워치나 심박밴드로 운동 중 심박을 재고 기록을 앱과 건강 앱에 남기는 운동 앱입니다.">
+  <link rel="canonical" href="https://simhyeoncheol.vercel.app/portfolio-details-fitsignal.html">
 
   <!-- Favicons -->
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
@@ -172,6 +173,13 @@
             </div>
             <div class="detail-block"><h3>만들면서 막힌 것들</h3>
               <div class="challenge-item">
+                <h4>20명의 심박을 TV 한 대에</h4>
+                <p class="problem"><b>상황</b><span>여럿이 같이 운동하는 수업에서 각자의 심박을 TV 한 대에 바로 띄워야 했습니다.</span></p>
+                <p class="cause"><b>고민</b><span>소켓 서버를 직접 두면 연결 관리와 운영까지 떠안아야 했습니다.</span></p>
+                <p class="solution"><b>해결</b><span>워치가 잰 심박을 폰을 거쳐 Firebase Realtime DB에 저장하고 TV는 해당 수업만 구독해서 보여 주게 했습니다.</span></p>
+                <p class="result"><b>결과</b><span>20명 기준으로 1초 안팎이면 TV에 뜹니다.</span></p>
+              </div>
+              <div class="challenge-item">
                 <h4>Apple 피트니스와 구간 기록이 다르다</h4>
                 <p class="problem"><b>상황</b><span>사용자는 Apple 피트니스와 기록을 나란히 놓고 봅니다. 1km 구간 기록이 초까지 같아야 했습니다.</span></p>
                 <p class="before"><b>기존</b><span>좌표로 구간을 직접 계산했습니다. HealthKit의 <code>workoutEvents</code>만 읽어서 iOS 17 이후로는 일시정지가 0건으로 잡혔습니다. 시각은 초 아래를 잘라서 넘겼습니다.</span></p>
@@ -265,7 +273,7 @@
   <footer id="footer">
     <div class="container">
       <div class="copyright">
-        &copy; Copyright <strong><span>iPortfolio</span></strong>
+        &copy; 2026 <strong><span>심현철</span></strong>
       </div>
       <div class="credits">
         <!-- All the links in the footer should remain intact. -->

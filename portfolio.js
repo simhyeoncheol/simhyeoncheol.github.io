@@ -240,7 +240,7 @@ function closeSearch() {
 }
 function renderSearch() {
   const query = searchInput.value.toLocaleLowerCase('ko').trim();
-  visibleItems = searchItems.filter(item => (item.title + ' ' + item.words + ' ' + item.subtitle).toLocaleLowerCase('ko').includes(query)).slice(0,9);
+  visibleItems = searchItems.filter(item => (item.title + ' ' + item.words + ' ' + item.subtitle).toLocaleLowerCase('ko').includes(query));
   selectedResult = 0;
   searchResults.replaceChildren();
   if (!visibleItems.length) {

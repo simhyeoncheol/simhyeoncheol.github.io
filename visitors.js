@@ -33,7 +33,7 @@
     css.textContent =
       '.visitor-badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:600 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:#5d6570}' +
       '.visitor-dot{width:6px;height:6px;border-radius:50%;background:#2f9e6b}' +
-      '.visitor-badge.floating{position:fixed;top:14px;right:16px;z-index:9999;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid #d9dddf;box-shadow:0 2px 8px rgba(0,0,0,.06)}';
+      '.visitor-badge.floating{position:fixed;bottom:14px;left:16px;z-index:9999;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid #d9dddf;box-shadow:0 2px 8px rgba(0,0,0,.06)}';
     document.head.appendChild(css);
     var slot = document.querySelector('.header-actions');
     var bar = document.querySelector('header.top .shell'); // backend.html
