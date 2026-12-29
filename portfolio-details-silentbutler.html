@@ -91,7 +91,7 @@
         <div class="project-hero">
           <span class="project-kicker">Capstone Project · Web</span>
           <h1>조용한 집사 (Silent Butler)</h1>
-          <p class="project-hook">자취생과 1인 가구가 가까운 의류수거함을 바로 찾고, 생활 꿀팁을 한곳에서 보는 웹 서비스입니다.</p>
+          <p class="project-hook">자취하면서 옷 버릴 곳을 못 찾을 때 가까운 의류수거함을 지도에서 찾아 주는 웹 서비스입니다. 생활 꿀팁도 모아 뒀습니다.</p>
           <div class="platform-chips"><span><i class="bi bi-award"></i>캡스톤 디자인 우수상</span><span><i class="bi bi-globe2"></i><a href="https://silent-butler.vercel.app/" target="_blank" rel="noopener">silent-butler.vercel.app</a></span></div>
         </div>
 
@@ -142,48 +142,48 @@
           <div class="col-lg-8">
             <div class="detail-block">
               <h3>프로젝트 소개</h3>
-              <p>한양사이버대학교 컴퓨터공학과 캡스톤 디자인 경진대회 SW제작 부문에서 우수상을 받은 프로젝트입니다. 대회 이후 시연 수준이던 데이터 연동을 전국 공공데이터 API로 다시 만들고, 화면을 새로 다듬어 실제로 쓸 수 있는 서비스로 배포했습니다.</p>
+              <p>한양사이버대학교 컴퓨터공학과 캡스톤 디자인 경진대회 SW제작 부문에서 우수상을 받았습니다. 대회 때는 데이터 연동이 시연용이었습니다. 끝난 뒤에 전국 공공데이터 API로 다시 만들고 화면도 고쳐서 실제로 쓸 수 있게 배포했습니다.</p>
             </div>
 
             <div class="detail-block">
-              <h3>주요 구현 기능</h3>
-              <div class="feature-item"><span class="num">01</span><div><h4>가까운 의류수거함 찾기</h4><p>내 위치(GPS), 주소·장소 검색, 시/도 › 시/군/구 › 동 선택 중 하나로 기준점을 정하면 가장 가까운 5곳을 거리와 함께 보여 줍니다. 목록 번호와 지도 핀 번호를 맞추고, 목록을 누르면 해당 핀으로 이동해 정보창을 엽니다. 주소 검색은 카카오 주소 검색이 실패하면 장소 키워드 검색으로 다시 찾습니다.</p></div></div>
-              <div class="feature-item"><span class="num">02</span><div><h4>수거함 지도</h4><p>지도를 움직이거나 확대할 때마다 화면 중심에서 가까운 수거함을 다시 불러옵니다(PC 300곳, 휴대폰 120곳). 내 위치는 파란 점으로, 위치 오차는 원으로 표시합니다.</p></div></div>
-              <div class="feature-item"><span class="num">03</span><div><h4>분리수거 요일 안내</h4><p>현재 위치를 카카오 좌표→행정동 변환으로 확인해 보여 줍니다. 전국 단위 요일 데이터가 공개되어 있지 않아, 요일 안내는 제보로 데이터를 모아 채울 계획입니다.</p></div></div>
-              <div class="feature-item"><span class="num">04</span><div><h4>생활 꿀팁</h4><p>세탁·청소·정리·주방·절약·안전 6개 분류의 꿀팁 26개를 카드로 보여 주고, 누르면 단계별 방법과 주의사항을 모달로 엽니다. 분류별 개수를 필터에 표시하고, 모달은 Esc·배경 클릭으로 닫히며 닫은 뒤 원래 카드로 포커스를 돌려줍니다.</p></div></div>
-              <div class="feature-item"><span class="num">05</span><div><h4>다크 모드와 반응형</h4><p>색을 토큰으로 정의해 시스템 설정을 따르고, 버튼으로 바꾼 테마는 저장해 다음 방문에도 유지합니다. 휴대폰에서는 메뉴를 접고 지도 패널과 꿀팁 카드를 세로 화면에 맞게 바꿨습니다.</p></div></div>
+              <h3>주요 기능</h3>
+              <div class="feature-item"><span class="num">01</span><div><h4>가까운 의류수거함 찾기</h4><p>내 위치(GPS)를 쓰거나 주소나 장소를 검색하거나 시/도 › 시/군/구 › 동을 고르면 가장 가까운 5곳을 거리와 함께 보여 줍니다. 목록과 지도 핀의 번호가 같고 목록을 누르면 그 핀으로 갑니다. 카카오 주소 검색에서 안 나오면 장소 이름으로 한 번 더 찾습니다.</p></div></div>
+              <div class="feature-item"><span class="num">02</span><div><h4>수거함 지도</h4><p>지도를 움직이거나 확대하면 화면 가운데에서 가까운 수거함을 다시 불러옵니다(PC 300곳, 휴대폰 120곳). 내 위치는 파란 점으로 찍고 오차는 원으로 그립니다.</p></div></div>
+              <div class="feature-item"><span class="num">03</span><div><h4>분리수거 요일 안내</h4><p>지금 있는 곳의 행정동을 카카오 좌표 변환으로 찾아 보여 줍니다. 요일은 전국 데이터가 공개된 게 없어서 아직 비어 있습니다. 제보를 받아 채울 계획입니다.</p></div></div>
+              <div class="feature-item"><span class="num">04</span><div><h4>생활 꿀팁</h4><p>세탁, 청소, 정리, 주방, 절약, 안전 6개로 나눈 꿀팁 26개가 있습니다. 카드를 누르면 순서와 주의사항이 창으로 뜹니다. 창은 Esc나 바깥을 눌러 닫고 닫으면 보던 카드로 포커스가 돌아갑니다.</p></div></div>
+              <div class="feature-item"><span class="num">05</span><div><h4>다크 모드와 휴대폰 화면</h4><p>기본은 기기 설정을 따르고 버튼으로 바꾸면 다음에 와도 그대로입니다. 휴대폰에서는 메뉴를 접고 지도와 꿀팁 카드를 세로 화면에 맞췄습니다.</p></div></div>
             </div>
 
-            <div class="detail-block"><h3>기술적 과제와 해결</h3>
+            <div class="detail-block"><h3>만들면서 막힌 것들</h3>
               <div class="challenge-item">
-                <h4>캡스톤 당시 데이터 소스를 전국 공공데이터로 교체</h4>
-                <p class="problem"><b>과제</b><span>캡스톤 버전은 의류수거함 데이터를 크롤링 스크립트와 시연용 API 연동에 기대고 있어, 실제 서비스로 운영하려면 믿을 수 있는 데이터 소스가 필요했습니다.</span></p>
-                <p class="cause"><b>분석</b><span>크롤러는 구청 안내 페이지 한 곳을 대상으로 해 범위가 좁았고, 서버의 API 연동 주소는 공공데이터포털에서 실제로 제공되지 않는 서비스였습니다.</span></p>
-                <p class="solution"><b>해결</b><span>공공데이터포털의 <code>전국의류수거함표준데이터</code> API로 바꾸고, 응답을 이름·주소·시도·시군구·동·좌표로 정규화했습니다. 좌표가 비었거나 숫자가 아닌 행은 걸러 지도 핀이 엉뚱한 곳에 찍히지 않게 했습니다.</span></p>
-                <p class="result"><b>성과</b><span>전국 약 1.6만 곳의 수거함을 다루게 됐습니다.</span></p>
+                <h4>시연용 데이터를 전국 데이터로</h4>
+                <p class="problem"><b>상황</b><span>캡스톤 버전은 크롤링 스크립트와 시연용 API에 기대고 있어서 그대로는 서비스할 수 없었습니다.</span></p>
+                <p class="cause"><b>원인</b><span>크롤러는 구청 안내 페이지 한 곳만 읽었습니다. 서버에 적힌 API 주소는 공공데이터포털에 실제로 없는 서비스였습니다.</span></p>
+                <p class="solution"><b>해결</b><span>공공데이터포털의 <code>전국의류수거함표준데이터</code> API로 바꾸고 이름, 주소, 시도, 시군구, 동, 좌표로 정리했습니다. 좌표가 비었거나 숫자가 아닌 행은 빼서 핀이 엉뚱한 곳에 찍히지 않게 했습니다.</span></p>
+                <p class="result"><b>결과</b><span>전국 수거함 약 1.6만 곳을 찾을 수 있게 됐습니다.</span></p>
               </div>
               <div class="challenge-item">
-                <h4>호출 한도 안에서 서버리스로 운영하기</h4>
-                <p class="problem"><b>과제</b><span>개발계정은 하루 1,000회 호출 제한이 있고, 한 번에 1,000건씩만 받을 수 있어 전체를 받으려면 16번 정도 호출해야 합니다.</span></p>
-                <p class="cause"><b>분석</b><span>사용자 요청마다 API를 부르면 한도를 바로 넘깁니다. Vercel 서버리스는 인스턴스가 수시로 바뀌어 메모리 캐시만으로는 부족하고, 첫 요청 직후 동시 요청이 몰리면 전체 로딩이 여러 번 겹칠 수 있습니다.</span></p>
-                <p class="solution"><b>해결</b><span>전체 데이터를 하루 한 번 받아 메모리에 두고, 로딩 중인 Promise를 공유해 동시 요청이 와도 적재는 한 번만 일어나게 했습니다. 응답에는 <code>s-maxage</code> 캐시 헤더(지역 목록 하루, 수거함 조회 1시간)를 달아 인스턴스가 바뀌어도 CDN에서 응답하게 했고, 리전은 서울(<code>icn1</code>)로 고정했습니다.</span></p>
+                <h4>하루 1,000번만 부를 수 있는 API</h4>
+                <p class="problem"><b>상황</b><span>개발계정은 하루에 1,000회까지만 부를 수 있습니다. 한 번에 1,000건씩 주니까 전체를 받으려면 16번쯤 불러야 합니다.</span></p>
+                <p class="cause"><b>원인</b><span>사용자가 누를 때마다 API를 부르면 금방 한도를 넘깁니다. Vercel 서버리스는 인스턴스가 수시로 바뀌어 메모리에만 담아 두기도 불안합니다. 처음 켜졌을 때 요청이 몰리면 전체를 여러 번 받을 수도 있습니다.</span></p>
+                <p class="solution"><b>해결</b><span>전체 데이터는 하루에 한 번만 받아 메모리에 둡니다. 받는 중에 다른 요청이 오면 같은 Promise를 기다리게 해서 한 번만 받습니다. 응답에는 <code>s-maxage</code>(지역 목록 하루, 수거함 조회 1시간)를 달아 인스턴스가 바뀌어도 CDN이 대신 답합니다. 리전은 서울(<code>icn1</code>)로 고정했습니다.</span></p>
               </div>
               <div class="challenge-item">
-                <h4>주소에서 동 이름을 뽑아 지역 트리 만들기</h4>
-                <p class="problem"><b>과제</b><span>PC처럼 GPS가 없는 환경에서도 찾을 수 있게 시/도 › 시/군/구 › 동 선택을 넣어야 했습니다.</span></p>
-                <p class="cause"><b>분석</b><span>데이터에 동 컬럼이 따로 없고, 지번주소가 비고 도로명주소만 있는 행이나 설치장소명에만 동이 적힌 행이 섞여 있습니다. 시군구 이름에 공백이 들어간 경우(<code>수원시 장안구</code>)도 있습니다.</span></p>
-                <p class="solution"><b>해결</b><span>지번주소에서 시도·시군구를 떼고 동·가·읍·면을 찾고, 없으면 설치장소명 앞부분에서, 그래도 없으면 동 없이 시군구에만 넣습니다. 각 지역의 수거함 수와 평균 좌표를 함께 계산해 선택하면 그 중심으로 이동하고, 실제로 수거함이 있는 지역만 목록에 나옵니다.</span></p>
-                <p class="result"><b>성과</b><span>동 추출, 지역 트리 개수·중심, 정렬 순서, 가까운 순 정렬을 <code>node:test</code> 4개로 고정했습니다.</span></p>
+                <h4>동 컬럼이 없는 데이터에서 동 찾기</h4>
+                <p class="problem"><b>상황</b><span>GPS가 없는 PC에서도 찾을 수 있게 시/도 › 시/군/구 › 동을 고르는 메뉴가 필요했습니다.</span></p>
+                <p class="cause"><b>원인</b><span>데이터에 동 컬럼이 따로 없었습니다. 지번주소 없이 도로명주소만 있는 행도 있고 설치장소명에만 동이 적힌 행도 있습니다. <code>수원시 장안구</code>처럼 시군구 이름에 공백이 든 곳도 있습니다.</span></p>
+                <p class="solution"><b>해결</b><span>지번주소에서 시도와 시군구를 떼고 동, 가, 읍, 면을 찾습니다. 없으면 설치장소명 앞부분에서 찾고 그래도 없으면 시군구에만 넣습니다. 지역마다 수거함 수와 평균 좌표를 같이 계산해서 고르면 그 가운데로 지도가 갑니다. 수거함이 실제로 있는 지역만 목록에 나옵니다.</span></p>
+                <p class="result"><b>결과</b><span>동 찾기, 지역별 개수와 중심, 정렬 순서, 가까운 순 정렬은 <code>node:test</code> 4개로 확인합니다.</span></p>
               </div>
               <div class="challenge-item">
-                <h4>위치 정확도와 지도 상태 꼬임</h4>
-                <p class="problem"><b>과제</b><span>내 위치, 주소 검색, 지역 선택 세 가지 방법이 같은 지도를 움직입니다.</span></p>
-                <p class="cause"><b>분석</b><span>PC·노트북은 Wi-Fi·IP로 위치를 추정해 오차가 수백 m 이상 나기도 합니다. 지도 페이지는 처음 열 때 위치를 자동으로 요청하는데, 사용자가 먼저 지역을 고른 뒤 위치 응답이 늦게 도착하면 지도가 다시 내 위치로 튀었습니다.</span></p>
-                <p class="solution"><b>해결</b><span>오차가 300m를 넘으면 지역 선택이나 주소 검색을 권하는 안내를 띄우고, 50m가 넘으면 오차 범위를 원으로 그립니다. 사용자가 지역을 먼저 고른 경우에는 늦게 온 자동 위치로 지도를 옮기지 않게 했습니다. 지도 이동이 끝날 때(<code>idle</code>) 중심 기준으로 다시 조회하고, 휴대폰은 마커를 120개로 줄였습니다.</span></p>
+                <h4>고른 지역에서 지도가 자꾸 내 위치로 튄다</h4>
+                <p class="problem"><b>상황</b><span>내 위치, 주소 검색, 지역 선택이 모두 같은 지도를 움직입니다.</span></p>
+                <p class="cause"><b>원인</b><span>지도를 처음 열면 위치를 자동으로 물어봅니다. 그 사이에 지역을 먼저 고르면 늦게 온 위치 때문에 지도가 다시 내 위치로 튀었습니다. PC와 노트북은 Wi-Fi와 IP로 위치를 짐작해서 수백 m 넘게 틀리기도 합니다.</span></p>
+                <p class="solution"><b>해결</b><span>지역을 먼저 골랐으면 늦게 온 위치로는 지도를 옮기지 않습니다. 오차가 300m를 넘으면 지역 선택이나 주소 검색을 권하고 50m를 넘으면 오차 범위를 원으로 그립니다. 지도가 멈추면(<code>idle</code>) 가운데를 기준으로 다시 조회하고 휴대폰은 마커를 120개로 줄였습니다.</span></p>
               </div>
             </div>
 
-            <div class="detail-block"><h3>프로젝트 성과</h3><ul class="result-list"><li>2025 한양사이버대학교 컴퓨터공학과 캡스톤 디자인 경진대회 SW제작 부문 우수상</li><li>전국 약 1.6만 곳의 의류수거함 공공데이터를 연동해 Vercel에 배포하고 운영 중</li><li>외부 API 데이터는 화면에 넣기 전에 이스케이프하고, 위치 정보는 거리 계산에만 쓰고 저장하지 않음</li></ul></div>
+            <div class="detail-block"><h3>결과</h3><ul class="result-list"><li>2025 한양사이버대학교 컴퓨터공학과 캡스톤 디자인 경진대회 SW제작 부문 우수상</li><li>전국 의류수거함 약 1.6만 곳을 공공데이터로 받아 Vercel에서 운영 중</li><li>외부 API 데이터는 이스케이프해서 화면에 넣고, 위치 정보는 거리 계산에만 쓰고 저장하지 않음</li></ul></div>
           </div>
 
           <div class="col-lg-4">
@@ -196,10 +196,10 @@
               <ul class="platform-list">
                 <li><i class="bi bi-display"></i><div><strong>PC 웹</strong><span>지역 선택·주소 검색으로 GPS 없이도 정확하게 조회</span></div></li>
                 <li><i class="bi bi-phone"></i><div><strong>모바일 웹</strong><span>GPS 위치, 두 손가락 확대, 세로 화면 레이아웃</span></div></li>
-              </ul><p class="platform-note">설치 없이 브라우저에서 바로 씁니다.</p>
+              </ul><p class="platform-note">설치할 필요 없이 브라우저에서 열면 됩니다.</p>
             </div>
             <div class="portfolio-info side-card">
-              <h3>핵심 기술 스택</h3>
+              <h3>사용한 기술</h3>
               <div class="tech-tags"><span>Node.js</span><span>Express 5</span><span>axios</span><span>Kakao Maps SDK</span><span>공공데이터포털 API</span><span>HTML · CSS · JavaScript</span><span>Vercel</span><span>node:test</span></div>
             </div>
           </div>

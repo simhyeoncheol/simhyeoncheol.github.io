@@ -94,7 +94,7 @@
         <div class="project-hero">
           <span class="project-kicker">Personal Project · macOS</span>
           <h1>디데이 (DDay)</h1>
-          <p class="project-hook">디데이, 캘린더 일정, 미리 알림을 메뉴바와 바탕화면 위젯으로 보여 주는 macOS 앱입니다.</p>
+          <p class="project-hook">디데이와 캘린더 일정, 미리 알림을 메뉴바와 바탕화면 위젯에서 바로 보는 macOS 앱입니다.</p>
           <div class="platform-chips"><span><i class="bi bi-laptop"></i>macOS 14+</span><span><i class="bi bi-display"></i>데스크톱 위젯</span></div>
         </div>
 
@@ -151,59 +151,59 @@
           <div class="col-lg-8">
             <div class="detail-block">
               <h3>프로젝트 소개</h3>
-              <p>디데이, Apple 캘린더 일정, 미리 알림을 메뉴바 앱과 데스크톱 위젯 11종으로 제공하는 macOS 네이티브 앱입니다. App Intents 기반 인터랙티브 위젯으로 앱을 열지 않고 일정 조회와 할 일 완료 처리가 가능합니다.</p>
+              <p>디데이, Apple 캘린더 일정, 미리 알림을 메뉴바 앱과 바탕화면 위젯 11종으로 보여 줍니다. 앱을 열지 않아도 위젯에서 일정을 보고 할 일을 완료할 수 있습니다(App Intents).</p>
             </div>
 
             <div class="detail-block">
-              <h3>주요 구현 기능</h3>
-              <div class="feature-item"><span class="num">01</span><div><h4>설정 가능한 인터랙티브 위젯</h4><p>App Intents(<code>SelectDDayIntent</code>)로 인스턴스별 디데이·분류·잠금을 구성하고, 스와이프 제스처가 없는 위젯에서 <code>ShiftDDayIntent</code> 버튼으로 페이지를 순환합니다. WidgetKit이 인스턴스 ID를 제공하지 않아 구성값과 크기로 인스턴스 키를 생성합니다.</p></div></div>
-              <div class="feature-item"><span class="num">02</span><div><h4>잠금 위젯과 생체 인증</h4><p>위젯은 인증 UI를 띄울 수 없어 <code>dday://unlock</code> 딥링크로 앱에 위임하고, LAContext(Touch ID · 암호) 성공 시 해당 위젯만 30초간 해제합니다. 재잠금 시점은 타임라인 엔트리로 미리 스케줄링합니다.</p></div></div>
-              <div class="feature-item"><span class="num">03</span><div><h4>위젯에서 EventKit 쓰기</h4><p><code>ToggleTodoIntent</code>가 캐시를 먼저 갱신하는 낙관적 업데이트 후 EKReminder를 저장하고, 위젯 프로세스에서 쓰기가 불가능하면 대기 큐와 DistributedNotificationCenter로 앱에 위임합니다.</p></div></div>
+              <h3>주요 기능</h3>
+              <div class="feature-item"><span class="num">01</span><div><h4>골라 쓰고 넘겨 보는 위젯</h4><p>위젯마다 보여 줄 디데이와 분류, 잠금을 따로 고릅니다(App Intents, <code>SelectDDayIntent</code>). 위젯에서는 스와이프가 안 돼서 <code>ShiftDDayIntent</code> 버튼으로 페이지를 넘깁니다. WidgetKit이 위젯마다 고유 ID를 주지 않아 설정값과 크기를 합쳐 키로 씁니다.</p></div></div>
+              <div class="feature-item"><span class="num">02</span><div><h4>Touch ID로 여는 잠금 위젯</h4><p>위젯에서는 인증 창을 띄울 수 없습니다. 그래서 <code>dday://unlock</code> 링크로 앱을 불러 인증(LAContext, Touch ID나 암호)을 받고 누른 위젯만 30초 동안 보여 줍니다. 다시 잠길 시각은 위젯 타임라인에 미리 넣어 둡니다.</p></div></div>
+              <div class="feature-item"><span class="num">03</span><div><h4>위젯에서 할 일 완료하기</h4><p><code>ToggleTodoIntent</code>가 화면에 보이는 캐시부터 바꾸고 EKReminder를 저장합니다. 위젯에서 저장할 수 없으면 대기 큐에 넣고 DistributedNotificationCenter로 앱에 넘깁니다.</p></div></div>
             </div>
 
 
-            <div class="detail-block"><h3>기술적 과제와 해결</h3>
+            <div class="detail-block"><h3>만들면서 막힌 것들</h3>
               <div class="challenge-item">
-                <h4>한국 공휴일·대체공휴일 규칙 엔진</h4>
-                <p class="problem"><b>과제</b><span>달력과 위젯에 한국 공휴일과 대체공휴일을 정확히 표시해야 했습니다.</span></p>
-                <p class="cause"><b>분석</b><span>대체공휴일은 공휴일별로 규칙이 다릅니다. 설·추석은 연휴가 일요일 또는 다른 공휴일과 겹칠 때만 적용되고 토요일은 제외되며, 삼일절·어린이날·광복절 등은 토·일 모두 대상이고, 신정·현충일은 비대상입니다. 대체일이 다시 공휴일이나 주말과 겹치면 연쇄적으로 밀립니다. Foundation <code>.chinese</code> 달력은 2027·2028년 설날을 한국 음력과 하루 다르게 계산합니다.</span></p>
-                <p class="solution"><b>해결</b><span>공휴일 테이블에 대체 대상 여부를 선언적으로 두고, <code>nextFreeWeekday</code>로 주말·공휴일이 아닌 첫 날을 찾습니다. 설·추석은 3일 연휴 단위로 판정하고, 설날 오차는 보정 테이블로 처리했습니다. 음력 변환은 월별 탐색 구간을 좁혀 전체 순회를 피하고, 연도별 결과는 <code>NSLock</code>으로 보호한 캐시에 두어 앱 시작 시 전년·당해·익년을 백그라운드에서 warm-up합니다.</span></p>
-                <p class="result"><b>성과</b><span>2026년 삼일절·부처님오신날·광복절·개천절 대체, 추석 토요일 비대상, 2025년 추석·개천절 중첩 등 경계 케이스를 테스트로 고정했고, 연간 계산 20ms 미만 성능 테스트를 두었습니다.</span></p>
+                <h4>날마다 규칙이 다른 대체공휴일</h4>
+                <p class="problem"><b>상황</b><span>달력과 위젯에 한국 공휴일과 대체공휴일이 정확히 나와야 했습니다.</span></p>
+                <p class="cause"><b>원인</b><span>대체공휴일 규칙은 공휴일마다 다릅니다. 설과 추석은 일요일이나 다른 공휴일과 겹칠 때만 생기고 토요일은 안 됩니다. 삼일절, 어린이날, 광복절 등은 토요일과 일요일 모두 되고 신정과 현충일은 아예 없습니다. 대체일이 또 공휴일이나 주말과 겹치면 다시 밀립니다. 게다가 Foundation의 <code>.chinese</code> 달력은 2027년과 2028년 설날을 한국 음력과 하루 다르게 계산합니다.</span></p>
+                <p class="solution"><b>해결</b><span>공휴일 표에 대체공휴일이 되는 날인지 적어 두고 <code>nextFreeWeekday</code>로 쉬지 않는 첫 평일을 찾습니다. 설과 추석은 3일 연휴를 묶어서 따지고 설날이 하루 어긋나는 해는 보정표로 맞췄습니다. 음력 변환은 달마다 찾는 범위를 좁혔습니다. 연도별 결과는 <code>NSLock</code>으로 보호한 캐시에 넣고 앱을 켤 때 작년, 올해, 내년 것을 뒤에서 미리 계산합니다.</span></p>
+                <p class="result"><b>결과</b><span>2026년 삼일절, 부처님오신날, 광복절, 개천절 대체와 추석 토요일, 2025년 추석과 개천절이 겹친 경우를 테스트로 남겼습니다. 1년 치 계산이 20ms를 넘으면 실패하는 성능 테스트도 있습니다.</span></p>
               </div>
               <div class="challenge-item">
-                <h4>주간 타임그리드의 겹치는 일정 레이아웃</h4>
-                <p class="problem"><b>과제</b><span>주간 보기에서 하루의 일정을 시간축에 맞춰 배치해야 했습니다.</span></p>
-                <p class="cause"><b>분석</b><span>시간이 겹치는 일정은 같은 열에서 서로 가리고, 자정을 넘기거나 매우 짧은 일정은 셀 밖으로 나가거나 보이지 않습니다.</span></p>
-                <p class="solution"><b>해결</b><span>일정을 당일 범위로 클리핑하고 최소 높이를 15분으로 둡니다. 시작 시각 오름차순(동률이면 종료 늦은 순)으로 정렬한 뒤 겹침이 이어지는 일정을 클러스터로 묶고, 클러스터 안에서는 그리디하게 비어 있는 첫 열에 배정합니다. 클러스터가 닫히면 열 개수를 각 일정에 반영하고, 겹침 없는 일정은 전체 폭을 사용합니다.</span></p>
-                <p class="result"><b>성과</b><span>겹침 일정의 열 분리, 단독 일정의 전체 폭 배치를 테스트로 검증했습니다.</span></p>
+                <h4>겹치는 일정을 나란히 놓기</h4>
+                <p class="problem"><b>상황</b><span>주간 보기에서 하루 일정을 시간에 맞춰 놓아야 했습니다.</span></p>
+                <p class="cause"><b>원인</b><span>시간이 겹치는 일정은 서로 가립니다. 자정을 넘기는 일정은 칸 밖으로 나가고 아주 짧은 일정은 보이지 않습니다.</span></p>
+                <p class="solution"><b>해결</b><span>일정을 그날 안으로 자르고 아무리 짧아도 15분 높이는 줍니다. 시작이 빠른 순서로(같으면 늦게 끝나는 것부터) 정렬하고 겹침이 이어지는 일정끼리 묶습니다. 묶음 안에서는 비어 있는 첫 열에 넣고 묶음이 끝나면 열 개수만큼 폭을 나눕니다. 안 겹치는 일정은 폭을 다 씁니다.</span></p>
+                <p class="result"><b>결과</b><span>겹친 일정이 다른 열로 갈라지는지, 혼자인 일정이 폭을 다 쓰는지 테스트로 확인했습니다.</span></p>
               </div>
               <div class="challenge-item">
-                <h4>EventKit 조회 제한과 반복 일정 회차 식별</h4>
-                <p class="problem"><b>과제</b><span>Apple 캘린더 일정을 장기간 표시하고 앱 안에서 수정·삭제를 지원해야 했습니다.</span></p>
-                <p class="cause"><b>분석</b><span>EventKit은 단일 조회 범위가 4년으로 제한됩니다. 반복 일정은 모든 회차가 같은 <code>eventIdentifier</code>를 가져 SwiftUI 목록 identity가 충돌하고 회차 단위 수정이 어렵습니다. 편집 저장 과정에서 외부 앱이 설정한 알림이 덮어써질 위험도 있었습니다.</span></p>
-                <p class="solution"><b>해결</b><span>조회를 1년 단위로 분할하고 경계 중복은 Set으로 제거합니다. 회차 identity를 <code>eventIdentifier + 시작 시각</code>으로 정의하고, 저장·삭제 시 <code>.thisEvent</code> / <code>.futureEvents</code> span을 선택하게 했습니다. 알림은 변경된 경우에만 갱신하고, 범위 조회는 fetch token으로 늦게 도착한 stale 응답을 폐기합니다.</span></p>
+                <h4>반복 일정 중 하루만 고치기</h4>
+                <p class="problem"><b>상황</b><span>Apple 캘린더 일정을 몇 년 치 보여 주고 앱 안에서 고치고 지울 수 있어야 했습니다.</span></p>
+                <p class="cause"><b>원인</b><span>EventKit은 한 번에 4년까지만 조회됩니다. 반복 일정은 모든 날짜가 같은 <code>eventIdentifier</code>를 써서 SwiftUI 목록에서 충돌이 나고 하루만 골라 고치기도 어렵습니다. 저장하다가 다른 앱에서 걸어 둔 알림을 덮어쓸 위험도 있었습니다.</span></p>
+                <p class="solution"><b>해결</b><span>1년씩 나눠 조회하고 경계에서 겹친 일정은 Set으로 뺐습니다. 날짜별 일정은 <code>eventIdentifier + 시작 시각</code>으로 구분합니다. 저장하거나 지울 때 이 일정만(<code>.thisEvent</code>) 할지 이후 전부(<code>.futureEvents</code>) 할지 고르게 했습니다. 알림은 바꿨을 때만 저장하고 늦게 도착한 옛 조회 결과는 fetch token을 보고 버립니다.</span></p>
               </div>
               <div class="challenge-item">
-                <h4>앱-위젯 프로세스 간 데이터 공유</h4>
-                <p class="problem"><b>과제</b><span>위젯 11종이 앱 데이터를 표시하고, 위젯에서 할 일 완료 같은 쓰기 동작도 지원해야 했습니다.</span></p>
-                <p class="cause"><b>분석</b><span>위젯 확장은 별도 프로세스라 앱 메모리에 접근할 수 없고, 갱신 시점도 WidgetKit 타임라인으로 직접 관리해야 합니다. 위젯 프로세스의 캘린더 권한 상태도 앱과 다를 수 있습니다.</span></p>
-                <p class="solution"><b>해결</b><span>App Group UserDefaults에 JSON으로 공유하고, 쓰기는 400ms 디바운스로 묶어 <code>reloadAllTimelines()</code>를 호출합니다. 위젯에 권한이 있으면 EventKit을 직접 조회하고, 없으면 앱이 기록한 캐시로 fallback합니다. 위젯의 할 일 토글은 캐시를 먼저 갱신하는 낙관적 업데이트 후 EKReminder를 저장하고, 실패 시 대기 큐와 DistributedNotificationCenter로 앱이 이어 처리합니다.</span></p>
+                <h4>앱과 위젯이 데이터를 나눠 쓰는 방법</h4>
+                <p class="problem"><b>상황</b><span>위젯 11종이 앱 데이터를 보여 주고 위젯에서 할 일도 완료할 수 있어야 했습니다.</span></p>
+                <p class="cause"><b>원인</b><span>위젯은 앱과 다른 프로세스라 앱 메모리를 볼 수 없습니다. 언제 새로 그릴지도 WidgetKit 타임라인으로 직접 정해야 합니다. 캘린더 권한도 앱에는 있는데 위젯에는 없을 수 있습니다.</span></p>
+                <p class="solution"><b>해결</b><span>App Group UserDefaults에 JSON으로 넣어 같이 씁니다. 저장이 연달아 일어나면 400ms로 묶어 <code>reloadAllTimelines()</code>를 한 번만 부릅니다. 위젯에 권한이 있으면 EventKit을 직접 읽고 없으면 앱이 적어 둔 캐시를 봅니다. 할 일을 누르면 캐시부터 바꾸고 EKReminder를 저장합니다. 실패하면 대기 큐와 DistributedNotificationCenter로 앱이 이어받습니다.</span></p>
               </div>
               <div class="challenge-item">
-                <h4>메뉴바 앱의 잠금 상태 전이와 창 생명주기</h4>
-                <p class="problem"><b>과제</b><span>앱 잠금(Touch ID)을 지원하는 메뉴바 앱으로, 로그인 시 자동 실행됩니다.</span></p>
-                <p class="cause"><b>분석</b><span>메뉴바 패널은 앱을 활성화하지 않을 수 있어 <code>didResignActive</code>만으로는 재잠금이 보장되지 않고, 패널에서 인증 UI를 띄우면 패널이 닫힙니다. 로그인 항목 실행이나 URL scheme 호출 시에는 창이 열리면 안 되는데, SwiftUI <code>openWindow</code>는 뷰 컨텍스트에서만 얻을 수 있어 AppKit 경로에서 창을 제어할 수 없었습니다.</span></p>
-                <p class="solution"><b>해결</b><span>패널 <code>onDisappear</code>에서 비활성 상태면 잠그고, 인증 중에는 재잠금을 건너뛰며, 슬립·화면 꺼짐·세션 전환 시 앱과 위젯의 해제 상태를 모두 초기화합니다. 로그인 항목은 <code>SMAppService.mainApp</code>으로 등록하고 Apple Event(<code>keyAELaunchedAsLogInItem</code>)로 로그인 실행을 감지해 창을 닫습니다. <code>.handlesExternalEvents(matching: [])</code>로 URL 호출 시 창 생성을 막고, 라우터에 <code>openWindow</code>를 주입해 AppKit에서도 창을 열 수 있게 했습니다.</span></p>
+                <h4>잠금이 풀린 채 남지 않는 메뉴바 앱</h4>
+                <p class="problem"><b>상황</b><span>Touch ID로 잠글 수 있는 메뉴바 앱이고 로그인하면 자동으로 켜집니다.</span></p>
+                <p class="cause"><b>원인</b><span>메뉴바 패널은 앱을 활성화하지 않을 때가 있어 <code>didResignActive</code>만 보면 다시 잠기지 않습니다. 패널에서 인증 창을 띄우면 패널이 닫혀 버립니다. 로그인할 때나 URL scheme으로 불렀을 때는 창이 뜨면 안 되는데 SwiftUI <code>openWindow</code>는 뷰 안에서만 얻을 수 있어 AppKit 쪽에서 창을 다룰 수 없었습니다.</span></p>
+                <p class="solution"><b>해결</b><span>패널이 닫힐 때(<code>onDisappear</code>) 앱이 비활성 상태면 잠급니다. 인증하는 중에는 건너뜁니다. 잠자기, 화면 꺼짐, 사용자 전환 때는 앱과 위젯을 모두 다시 잠급니다. 자동 실행은 <code>SMAppService.mainApp</code>으로 등록하고 Apple Event(<code>keyAELaunchedAsLogInItem</code>)로 로그인 때 켜진 것인지 알아내 창을 닫습니다. URL로 불렀을 때는 <code>.handlesExternalEvents(matching: [])</code>로 창이 뜨지 않게 했습니다. <code>openWindow</code>는 라우터에 넘겨 AppKit에서도 창을 열 수 있습니다.</span></p>
               </div>
               <div class="challenge-item">
-                <h4>비결정적 데이터 소스의 안정 정렬</h4>
-                <p class="problem"><b>과제</b><span>할 일 목록에서 완료 처리해도 항목 위치가 유지돼야 했습니다.</span></p>
-                <p class="cause"><b>분석</b><span>EventKit의 반환 순서는 비결정적이고, 완료 여부를 정렬 키에 포함하면 토글 시 항목이 재배치됩니다.</span></p>
-                <p class="solution"><b>해결</b><span>마감일 → 우선순위 → 제목(<code>localizedStandardCompare</code>) → ID로 결정적 정렬 키를 정의하고 완료 여부는 키에서 제외했습니다. 당일 완료 항목은 원위치에 취소선으로 유지하고, 위젯에서는 후순위로 배치합니다.</span></p>
-                <p class="result"><b>성과</b><span>입력 순서 셔플·완료 토글에도 동일 순서가 유지되는지 테스트 2개로 검증했습니다.</span></p>
+                <h4>체크해도 자리가 안 바뀌는 할 일 목록</h4>
+                <p class="problem"><b>상황</b><span>할 일을 완료로 바꿔도 그 자리에 그대로 있어야 했습니다.</span></p>
+                <p class="cause"><b>원인</b><span>EventKit이 주는 순서는 부를 때마다 다를 수 있습니다. 완료 여부로 정렬하면 체크하는 순간 항목이 다른 데로 갑니다.</span></p>
+                <p class="solution"><b>해결</b><span>마감일 → 우선순위 → 제목(<code>localizedStandardCompare</code>) → ID 순서로 정렬하고 완료 여부는 뺐습니다. 오늘 완료한 일은 제자리에 취소선만 긋고 위젯에서는 뒤로 보냅니다.</span></p>
+                <p class="result"><b>결과</b><span>순서를 섞어 넣거나 완료를 켰다 꺼도 같은 순서로 나오는지 테스트 2개로 확인했습니다.</span></p>
               </div></div>
 
-            <div class="detail-block"><h3>프로젝트 성과</h3><ul class="result-list"><li>XCTest 32개(디데이 계산, 윤년, 잠금 타임라인, 대체공휴일), 일정 504개를 100ms 안에 다시 그리는지 성능 테스트</li><li>위젯 11종 × 크기 × 라이트/다크 조합을 PNG로 렌더링하는 스냅샷 도구 제작</li></ul></div>
+            <div class="detail-block"><h3>결과</h3><ul class="result-list"><li>XCTest 32개(디데이 계산, 윤년, 잠금 타임라인, 대체공휴일), 일정 504개를 100ms 안에 다시 그리는지 보는 성능 테스트</li><li>위젯 11종을 크기별, 라이트/다크별로 PNG로 뽑아 보는 스냅샷 도구 제작</li></ul></div>
           </div>
 
           <div class="col-lg-4">
@@ -219,7 +219,7 @@
               </ul><p class="platform-note">macOS 전용 앱입니다.</p>
             </div>
             <div class="portfolio-info side-card">
-              <h3>핵심 기술 스택</h3>
+              <h3>사용한 기술</h3>
               <div class="tech-tags"><span>Swift</span><span>SwiftUI · AppKit</span><span>WidgetKit</span><span>App Intents</span><span>EventKit</span><span>LocalAuthentication</span><span>XcodeGen · XCTest</span></div>
             </div>
           </div>
